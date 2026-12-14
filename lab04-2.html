@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+        <!-- ต้องไป load jQuery library เก็บไว้ใน js folder -->
+        <!-- ให้ไป download version ล่าสุด -->
+        <script src="js/jquery-3.4.1.js"></script> <!-- import jQuery library -->
+        <!-- ถ้าไฟล์ในเครื่องโหลดไม่ติด ให้ใช้ CDN แทน -->
+        <script>
+            window.jQuery || document.write('<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>');
+        </script>
+        <title>Lab04-2</title>
+		<script>
+
+            // Exercise 1: แก้ code increment function ให้สมบูรณ์
+			function increment(){
+                var value = parseInt($("#incrementText").val());
+                if (isNaN(value)) { value = 0; }
+                $("#incrementText").val(value + 1);
+			}
+
+            // Exercise 2: เติม code addNumbers function ให้สมบูรณ์
+			function addNumbers(){
+                var num1 = parseFloat($("#addNumbersForm input[name=num1]").val());
+                var num2 = parseFloat($("#addNumbersForm input[name=num2]").val());
+
+                if (isNaN(num1) || isNaN(num2)) {
+                    $("#addNumbersForm input[name=answer1]").val("กรุณากรอกตัวเลข");
+                } else {
+                    $("#addNumbersForm input[name=answer1]").val(num1 + num2);
+                }
+			}
+
+            // Exercise 3: เติม code isPrime() function ให้สมบูรณ์
+			function isPrime(){
+                var input = $("#isPrimeForm input[name=numberPrime]").val().trim();
+                var n = Number(input);
+                var answer = $("#isPrimeForm input[name=answer2]");
+
+                if (input === "" || !Number.isInteger(n) || n < 1) {
+                    answer.val("กรุณากรอกเลขเต็มบวก");
+                    return;
+                }
+
+                var prime = (n > 1);
+                for (var i = 2; i * i <= n; i++) {
+                    if (n % i === 0) {
+                        prime = false;
+                        break;
+                    }
+                }
+
+                if (prime) {
+                    answer.val(n + " เป็นจำนวนเฉพาะ");
+                } else {
+                    answer.val(n + " ไม่เป็นจำนวนเฉพาะ");
+                }
+			}
+
+            // Exercise 4:
+			// randomNumber and numberOfGuess are a Global variable
+			var randomNumber = Math.round(Math.random()*100);
+            var numberOfGuess = 0;
+			function checkGuess(){
+                var guess = parseInt($("#numberGuess").val());
+
+                if (isNaN(guess)) {
+                    $("#guessStatus").css({"font-weight": "normal", "color": "black"}).text("กรุณากรอกตัวเลข");
+                    return;
+                }
+
+                numberOfGuess++;
+                $("#guessCounter").text(numberOfGuess);
+
+                if (guess > randomNumber) {
+                    $("#guessStatus").css({"font-weight": "normal", "color": "black"}).text("สูงเกิน");
+                } else if (guess < randomNumber) {
+                    $("#guessStatus").css({"font-weight": "normal", "color": "black"}).text("ต่ำเกิน");
+                } else {
+                    $("#guessStatus").css({"font-weight": "bold", "color": "red"}).text("ถูกต้อง!!");
+                }
+			}
+
+            // Exercise 5:
+			// เปลี่ยนสี Background color ของ webpage
+            function backgroundForm(){
+                var color = $("input[name=backgroundRadio]:checked").val();
+                $("body").css("background-color", color);
+            }
+
+		</script>
+	</head>
+	<body>
+        <h1>Lab04-2</h1>
+		<h3>1. Increment บวกเพิ่มทีละ 1</h3>
+        <form id="incrementForm" onSubmit="return false;">
+			<input id="incrementButton" type="button" value="บวก 1" />
+			<input id="incrementText" type="text" value="0" style="width: 10em" />
+        </form>
+        <hr>
+		<h3>2. Add numbers</h3>
+		<form id="addNumbersForm" onSubmit="return false;">
+			<input type="text" name="num1" size="3"/> + <input type="text" name="num2" size="3"/>
+			<input type="button" value="คำนวณ"/>
+			<input type="text" name="answer1"/>
+		</form>
+        <hr>
+		<h3>3. จำนวนเฉพาะ (Prime number)?</h3>
+		<form id="isPrimeForm" onSubmit="return false;">
+			<input type="text" size="3" name="numberPrime"/>
+			<input type="button" value="จำนวนเฉพาะ?"/>
+			<input type="text" size="30" name="answer2"/>
+		</form>
+        <hr>
+		<h3>4. ทายตัวเลข 0-100?</h3>
+		<form id="numberGuessForm" onSubmit="return false;">
+			<input type="text" size="3" id="numberGuess" value=0 />
+			<input type="button" value="เดาเลย"/>
+            <p>เดาครั้งที่: <span id="guessCounter"></span></p>
+			<p id="guessStatus">status</p>
+		</form>
+        <hr>
+        <h3>5. Choose Background Color</h3>
+		<form id="backgroundForm" onSubmit="return false;">
+			<input type="radio" name="backgroundRadio" id="white" value="white" checked><label for="white">White</label>
+            <input type="radio" name="backgroundRadio" id="teal" value="teal"><label for="teal">Teal</label>
+            <input type="radio" name="backgroundRadio" id="grey" value="grey"><label for="grey">Grey</label>
+		</form>
+        <script>
+        // ใส่ Event Handlers ด้วย jQuery ตรงนี้
+        // 1. Increment
+            $("#incrementButton").on("click", function(){ increment(); });
+
+        // 2. Add Numbers
+            $("#addNumbersForm input[type=button]").on("click", function(){ addNumbers(); });
+
+        // 3. Prime Number
+            $("#isPrimeForm input[type=button]").on("click", function(){ isPrime(); });
+
+        // 4. Random Number
+            $("#numberGuessForm input[type=button]").on("click", function(){ checkGuess(); });
+
+        // 5. Background Color
+            $("input[name=backgroundRadio]").on("change", function(){ backgroundForm(); });
+
+        </script>
+	</body>
+</html>

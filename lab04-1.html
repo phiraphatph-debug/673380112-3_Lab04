@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+	<head>
+    <meta charset="utf-8">
+    <title>Lab03-1 </title>
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js"></script> -->
+    <!-- <script src="js/jquery-4.1.0.slim.min.js"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js" integrity="..."></script>
+    <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/..."></script>
+</head>
+    <div id="col1">
+        <p>DOM Example</p>
+    </div>
+
+    <div id="col2">
+        <ul id="colorlist">
+            <li>Red</li>
+            <li>Green</li>
+            <li>Blue</li>
+            <li>Yellow</li>
+            <li>Grey</li>
+            <li>Black</li>
+        </ul>
+        <ol id="animallist">
+            <li>Dog</li>
+            <li>Cat</li>
+        </ol>
+    </div>
+
+    <button id="btnChange">Change!</button>
+
+    <script>
+    $(document).ready(function () {
+
+        $("#btnChange").click(function () {
+
+            // 1. เปลี่ยนประโยค
+            $("#col1 p").text("My Lab04 jQuery DOM Example");
+
+            // 2. เปลี่ยนสีให้ตรงกับชื่อสี
+            $("#colorlist li").each(function () {
+                $(this).css("color", $(this).text().trim());
+            });
+
+            // 3. เปลี่ยน Dog และ Cat เป็นรูป
+            $("#animallist li").eq(0).html('<img src="dog.jpg.webp" width="125" height="125" style="object-fit: cover;" alt="Dog">');
+            $("#animallist li").eq(1).html('<img src="cat.jpg.jpg" width="125" height="125" style="object-fit: cover;" alt="Cat">');
+
+            // 4. เพิ่ม "หนู" พร้อมรูป
+            $("#animallist").append('<li><img src="mouse.jpg.jpg" width="125" height="125" style="object-fit: cover;" alt="Mouse"></li>');
+
+            // กันกดซ้ำ
+            $(this).prop("disabled", true);
+        });
+
+    });
+    </script>
+</body>
+</html>
