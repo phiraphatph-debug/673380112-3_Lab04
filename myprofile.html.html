@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phiraphat - My Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --accent: #22c55e; --accent2: #06b6d4; --radius: 20px; }
+    [data-bs-theme="dark"] {
+      --page-bg: #060a13; --card-bg: rgba(255,255,255,.06); --card-border: rgba(255,255,255,.12);
+      --muted: #9fb0c7; --heading: #f1f5f9; --nav-bg: rgba(6,10,19,.7);
+    }
+    [data-bs-theme="light"] {
+      --page-bg: #f2f7f4; --card-bg: rgba(255,255,255,.85); --card-border: rgba(15,23,42,.08);
+      --muted: #5b6b7f; --heading: #0f172a; --nav-bg: rgba(255,255,255,.8);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Sarabun', sans-serif; background: var(--page-bg); color: var(--heading); transition: background .3s; }
+    h1,h2,h3,h4,h5,.navbar-brand,.btn { font-family: 'Prompt', 'Sarabun', sans-serif; }
+    section { padding: 90px 0; scroll-margin-top: 70px; }
+    .text-muted-2 { color: var(--muted); }
+
+    /* navbar */
+    .navbar { background: var(--nav-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--card-border); }
+    .navbar-brand { font-weight: 700; letter-spacing: .5px; }
+    .navbar-brand span { background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-link { color: var(--muted); font-weight: 500; border-radius: 10px; padding: .45rem .9rem !important; }
+    .nav-link:hover, .nav-link.active { color: var(--heading); background: var(--card-bg); }
+
+    /* hero */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 110px 0 60px; overflow: hidden;
+      background: radial-gradient(900px 500px at 80% 10%, rgba(6,182,212,.22), transparent 60%),
+                  radial-gradient(800px 500px at 10% 90%, rgba(34,197,94,.20), transparent 60%), var(--page-bg); }
+    [data-bs-theme="light"] .hero { background: radial-gradient(900px 500px at 80% 10%, rgba(6,182,212,.18), transparent 60%),
+                  radial-gradient(800px 500px at 10% 90%, rgba(34,197,94,.18), transparent 60%), var(--page-bg); }
+    #stars { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+    [data-bs-theme="light"] #stars { opacity: 0; }
+    .hero .container { position: relative; z-index: 2; }
+    .hello { display: inline-flex; gap: .5rem; align-items: center; padding: .35rem .9rem; border-radius: 999px;
+      background: var(--card-bg); border: 1px solid var(--card-border); font-size: .9rem; color: var(--muted); }
+    .hello .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .hero-title { font-size: clamp(2.8rem, 8vw, 5.2rem); font-weight: 700; line-height: 1.05; margin: 1rem 0 .6rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2) 60%, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { color: var(--muted); max-width: 520px; }
+    .btn-accent { background: linear-gradient(90deg,var(--accent),var(--accent2)); border: 0; color: #04210f; font-weight: 600; padding: .7rem 1.6rem; border-radius: 999px; }
+    .btn-accent:hover { filter: brightness(1.08); transform: translateY(-2px); color: #04210f; }
+    .btn-ghost { border: 1px solid var(--card-border); background: var(--card-bg); color: var(--heading); border-radius: 999px; padding: .7rem 1.6rem; }
+    .btn-ghost:hover { background: var(--card-border); color: var(--heading); }
+    .btn { transition: all .2s; }
+
+    /* avatar with orbit */
+    .avatar-wrap { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+    .avatar-wrap .glow { position: absolute; inset: 20px; border-radius: 50%; background: linear-gradient(135deg,var(--accent),var(--accent2)); filter: blur(40px); opacity: .45; }
+    .avatar, .avatar-fallback { position: absolute; inset: 35px; width: calc(100% - 70px); height: calc(100% - 70px); border-radius: 50%;
+      object-fit: cover; border: 4px solid rgba(255,255,255,.8); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .avatar-fallback { display: none; align-items: center; justify-content: center; font: 700 5rem 'Prompt'; color: #04210f;
+      background: linear-gradient(135deg,var(--accent),var(--accent2)); }
+    .orbit { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed var(--card-border); animation: spin 14s linear infinite; }
+    .orbit .sat { position: absolute; top: -14px; left: 50%; margin-left: -14px; font-size: 1.7rem; line-height: 1; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* stat cards */
+    .stat { padding: 1rem 1.2rem; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--card-border); backdrop-filter: blur(10px); text-align: center; }
+    .stat .num { font: 700 1.9rem 'Prompt'; line-height: 1.1; }
+    .stat small { color: var(--muted); }
+    #clock { font-variant-numeric: tabular-nums; }
+
+    /* cards & titles */
+    .section-label { color: var(--accent); font: 600 .85rem 'Prompt'; letter-spacing: 3px; text-transform: uppercase; }
+    .section-title { font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 2.2rem; }
+    .glass { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius); backdrop-filter: blur(12px); box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+    .article { line-height: 2; text-indent: 2rem; color: var(--heading); opacity: .92; }
+    .sat-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 16px; text-decoration: none; color: var(--heading);
+      background: linear-gradient(135deg, rgba(34,197,94,.15), rgba(6,182,212,.15)); border: 1px solid var(--card-border); transition: transform .2s; }
+    .sat-link:hover { transform: translateY(-3px); color: var(--heading); }
+    .sat-link .ico { font-size: 2rem; }
+
+    /* pets */
+    .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; margin: .3rem; border-radius: 999px;
+      background: var(--card-bg); border: 1px solid var(--card-border); font-weight: 500; animation: pop .35s ease; }
+    .chip button { border: 0; background: transparent; color: var(--muted); padding: 0 0 0 .2rem; line-height: 1; }
+    .chip button:hover { color: #f87171; }
+    @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .form-control { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--heading); border-radius: 12px; }
+    .form-control:focus { background: var(--card-bg); color: var(--heading); border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(34,197,94,.2); }
+    .form-control::placeholder { color: var(--muted); }
+
+    /* table */
+    .table { --bs-table-bg: transparent; --bs-table-color: var(--heading); margin: 0; }
+    .table thead th { color: var(--muted); font: 500 .8rem 'Prompt'; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid var(--card-border); padding: 1rem 1.2rem; }
+    .table td { padding: 1rem 1.2rem; border-color: var(--card-border); vertical-align: middle; }
+    .table tbody tr { transition: background .2s; }
+    .table tbody tr:hover { background: var(--card-border); }
+    .avatar-s { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: .7rem;
+      font: 600 .95rem 'Prompt'; color: #04210f; background: linear-gradient(135deg,var(--accent),var(--accent2)); }
+
+    /* map */
+    .map-card { overflow: hidden; padding: 0; }
+    .map-card iframe { width: 100%; height: 440px; border: 0; display: block; }
+
+    footer { border-top: 1px solid var(--card-border); color: var(--muted); padding: 2rem 0; }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .orbit { animation: none; } }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navMenu" data-bs-offset="90" tabindex="0">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-md fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">🛰️ <span>Phiraphat</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-md-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pets">Pets</a></li>
+        <li class="nav-item"><a class="nav-link" href="#students">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="#map">Map</a></li>
+        <li class="nav-item ms-md-2"><button id="btnTheme" class="btn btn-ghost btn-sm">☀️ Light mode</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header id="home" class="hero">
+  <canvas id="stars"></canvas>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
+        <span class="hello"><span class="dot"></span> สวัสดีครับ, ยินดีที่ได้รู้จัก</span>
+        <h1 class="hero-title">Phiraphat</h1>
+        <p class="lead fs-5">Geoinformatics student at Khon Kaen University — ชอบแผนที่ ดาวเทียม และการเขียนเว็บ</p>
+        <div class="d-flex gap-2 flex-wrap justify-content-center justify-content-lg-start mt-4">
+          <a href="#about" class="btn btn-accent">About me</a>
+          <a href="#students" class="btn btn-ghost">Student table</a>
+        </div>
+        <div class="row g-3 mt-4" style="max-width:560px">
+          <div class="col-4"><div class="stat"><div class="num" id="statPets">2</div><small>Favorite pets</small></div></div>
+          <div class="col-4"><div class="stat"><div class="num" id="statStu">1</div><small>Students</small></div></div>
+          <div class="col-4"><div class="stat"><div class="num" id="statGpa">3.50</div><small>Avg. GPA</small></div></div>
+        </div>
+        <p class="mt-4 mb-0 text-muted-2"><i class="bi bi-clock"></i> <span id="clock"></span></p>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2">
+        <div class="avatar-wrap">
+          <div class="glow"></div>
+          <div class="orbit"><span class="sat">🛰️</span></div>
+          <img class="avatar" id="profileImg" alt="รูปของฉัน"
+               src="https://lh3.google.com/u/0/d/1l4A8o8BaJC6B-LJZeFNh-hluZLsLZuVf=w1919-h944-iv1?auditContext=forDisplay">
+          <div class="avatar-fallback" id="avatarFallback">P</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label mb-1">About</p>
+      <h2 class="section-title">เกี่ยวกับฉัน</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8 reveal">
+        <div class="glass p-4 p-md-5 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="bi bi-tree-fill text-success"></i> ป่าไม้กับโลกของเรา</h5>
+            <button id="btnArticle" class="btn btn-ghost btn-sm">Hide article</button>
+          </div>
+          <p class="article mb-0" id="article">ป่าไม้ไม่เพียงแต่เป็นแหล่งที่อยู่อาศัยของพืชและสัตว์นานาชนิด แต่ยังช่วยควบคุมสภาพภูมิอากาศ ลดการกัดเซาะของดิน และรักษาสมดุลของระบบนิเวศ การอนุรักษ์ทรัพยากรป่าไม้จึงเป็นภารกิจสำคัญที่ทุกคนควรมีส่วนร่วมเพื่อสร้างความยั่งยืนให้กับโลกป่าไม้ทำหน้าที่เป็น "ปอดของโลก" โดยดูดซับคาร์บอนไดออกไซด์และปล่อยออกซิเจน ซึ่งจำเป็นต่อการดำรงชีวิต นอกจากนี้ ป่าไม้ยังมีบทบาทสำคัญในการป้องกันภัยธรรมชาติ เช่น น้ำท่วมและดินถล่ม อีกทั้งยังเป็นแหล่งทรัพยากรทางเศรษฐกิจ เช่น ไม้ ยาสมุนไพร และอาหาร ที่ช่วยสร้างรายได้ให้กับประชากรในท้องถิ่น</p>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div class="d-flex flex-column gap-3 h-100">
+          <a class="sat-link" href="https://satellitetracker3d.com/" target="_blank" rel="noopener">
+            <span class="ico">🛰️</span>
+            <span><strong>Satellite Tracker 3D</strong><br><small class="text-muted-2">satellitetracker3d.com</small></span>
+            <i class="bi bi-arrow-up-right ms-auto"></i>
+          </a>
+          <div class="glass p-4 flex-grow-1">
+            <h6 class="text-muted-2 mb-3">Quick facts</h6>
+            <p class="mb-2"><i class="bi bi-mortarboard-fill text-success me-2"></i>Geoinformatics, KKU</p>
+            <p class="mb-2"><i class="bi bi-building me-2 text-info"></i>College of Computing</p>
+            <p class="mb-0"><i class="bi bi-geo-alt-fill me-2 text-danger"></i>Khon Kaen, Thailand</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pets -->
+<section id="pets">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label mb-1">Pets</p>
+      <h2 class="section-title">My Favorite Pet</h2>
+    </div>
+    <div class="glass p-4 p-md-5 reveal">
+      <div id="petlist" class="mb-4"></div>
+      <div class="row g-2" style="max-width:520px">
+        <div class="col"><input type="text" id="petInput" class="form-control" placeholder="Add a pet... (กด Enter ได้)"></div>
+        <div class="col-auto"><button id="btnAddPet" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Add pet</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Students -->
+<section id="students">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label mb-1">Students</p>
+      <h2 class="section-title">Student Table</h2>
+    </div>
+    <div class="glass reveal overflow-hidden">
+      <div class="table-responsive">
+        <table class="table" id="studentTable">
+          <thead><tr><th>ID</th><th>Name</th><th>GPA</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="p-3 p-md-4" style="border-top:1px solid var(--card-border)">
+        <div class="row g-2">
+          <div class="col-4 col-md-2"><input type="text" id="stuId" class="form-control" placeholder="ID"></div>
+          <div class="col-8 col-md-5"><input type="text" id="stuName" class="form-control" placeholder="Name"></div>
+          <div class="col-6 col-md-3"><input type="number" id="stuGpa" class="form-control" placeholder="GPA (0-4)" min="0" max="4" step="0.01"></div>
+          <div class="col-6 col-md-2 d-grid"><button id="btnAddStudent" class="btn btn-accent"><i class="bi bi-person-plus-fill"></i> Add</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section id="map">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label mb-1">Location</p>
+      <h2 class="section-title">College of Computing, KKU</h2>
+    </div>
+    <div class="glass map-card reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.9961862939226!2d102.82290547597707!3d16.475730784264602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31228b8217d082cb%3A0xb58fd61bc8e85e11!2sCollege%20of%20Computing%20Khon%20Kaen%20University!5e0!3m2!1sth!2sth!4v1794811537104!5m2!1sth!2sth" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center">
+  <div class="container">&copy; <span id="year"></span> Phiraphat · Made with Bootstrap 5</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // 1. Live date and time
+  var clock = document.getElementById("clock");
+  function updateClock() { clock.textContent = new Date().toLocaleString("th-TH"); }
+  updateClock();
+  setInterval(updateClock, 1000);
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // 2. Dark / light mode
+  var btnTheme = document.getElementById("btnTheme");
+  btnTheme.onclick = function () {
+    var html = document.documentElement;
+    var isDark = html.getAttribute("data-bs-theme") === "dark";
+    html.setAttribute("data-bs-theme", isDark ? "light" : "dark");
+    btnTheme.textContent = isDark ? "🌙 Dark mode" : "☀️ Light mode";
+  };
+
+  // 3. Show / hide the article
+  var article = document.getElementById("article");
+  var btnArticle = document.getElementById("btnArticle");
+  btnArticle.onclick = function () {
+    var hidden = article.style.display === "none";
+    article.style.display = hidden ? "block" : "none";
+    btnArticle.textContent = hidden ? "Hide article" : "Show article";
+  };
+
+  // 4. Favorite pets
+  var petList = document.getElementById("petlist");
+  var petInput = document.getElementById("petInput");
+  function petEmoji(name) {
+    var n = name.toLowerCase();
+    var map = { cat: "🐱", dog: "🐶", fish: "🐟", bird: "🐦", rabbit: "🐰", hamster: "🐹", แมว: "🐱", หมา: "🐶", สุนัข: "🐶", ปลา: "🐟", นก: "🐦", กระต่าย: "🐰" };
+    return map[n] || "🐾";
+  }
+  function updateStats() {
+    document.getElementById("statPets").textContent = petList.children.length;
+    var rows = document.querySelectorAll("#studentTable tbody tr");
+    document.getElementById("statStu").textContent = rows.length;
+    var sum = 0;
+    rows.forEach(function (r) { sum += parseFloat(r.dataset.gpa); });
+    document.getElementById("statGpa").textContent = rows.length ? (sum / rows.length).toFixed(2) : "-";
+  }
+  function addPetChip(name) {
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    var label = document.createElement("span");
+    label.textContent = petEmoji(name) + " " + name;
+    var del = document.createElement("button");
+    del.type = "button";
+    del.title = "Remove";
+    del.innerHTML = '<i class="bi bi-x-lg"></i>';
+    del.onclick = function () { chip.remove(); updateStats(); };
+    chip.appendChild(label);
+    chip.appendChild(del);
+    petList.appendChild(chip);
+  }
+  function addPet() {
+    var name = petInput.value.trim();
+    if (name === "") { alert("Please type a pet name."); return; }
+    addPetChip(name);
+    petInput.value = "";
+    petInput.focus();
+    updateStats();
+  }
+  document.getElementById("btnAddPet").onclick = addPet;
+  petInput.onkeydown = function (e) { if (e.key === "Enter") addPet(); };
+  addPetChip("cat");
+  addPetChip("dog");
+
+  // 5. Student table
+  function addStudentRow(id, name, gpa) {
+    var tr = document.createElement("tr");
+    tr.dataset.gpa = gpa;
+
+    var td1 = document.createElement("td");
+    td1.textContent = id;
+
+    var td2 = document.createElement("td");
+    var av = document.createElement("span");
+    av.className = "avatar-s";
+    av.textContent = name.charAt(0).toUpperCase();
+    td2.appendChild(av);
+    td2.appendChild(document.createTextNode(name));
+
+    var td3 = document.createElement("td");
+    var badge = document.createElement("span");
+    var cls = gpa >= 3.5 ? "bg-success" : gpa >= 2.5 ? "bg-info text-dark" : "bg-warning text-dark";
+    badge.className = "badge rounded-pill fs-6 " + cls;
+    badge.textContent = gpa.toFixed(2);
+    td3.appendChild(badge);
+
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+    document.querySelector("#studentTable tbody").appendChild(tr);
+  }
+  addStudentRow("1", "Phiraphat", 3.5);
+
+  document.getElementById("btnAddStudent").onclick = function () {
+    var id = document.getElementById("stuId").value.trim();
+    var name = document.getElementById("stuName").value.trim();
+    var gpa = parseFloat(document.getElementById("stuGpa").value);
+    if (id === "" || name === "" || isNaN(gpa)) { alert("Please fill in ID, Name and GPA."); return; }
+    if (gpa < 0 || gpa > 4) { alert("GPA must be between 0.00 and 4.00."); return; }
+    addStudentRow(id, name, gpa);
+    document.getElementById("stuId").value = "";
+    document.getElementById("stuName").value = "";
+    document.getElementById("stuGpa").value = "";
+    updateStats();
+  };
+  updateStats();
+
+  // 6. If the profile image fails to load, show an initial instead
+  document.getElementById("profileImg").onerror = function () {
+    this.style.display = "none";
+    document.getElementById("avatarFallback").style.display = "flex";
+  };
+
+  // 7. Starfield background in the hero
+  (function () {
+    var c = document.getElementById("stars"), ctx = c.getContext("2d"), stars = [];
+    function resize() {
+      c.width = c.offsetWidth; c.height = c.offsetHeight;
+      stars = [];
+      var n = Math.floor(c.width * c.height / 7000);
+      for (var i = 0; i < n; i++) stars.push({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.4 + .3, p: Math.random() * 6.28, s: Math.random() * .02 + .005 });
+    }
+    function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      stars.forEach(function (s) {
+        s.p += s.s;
+        ctx.globalAlpha = .4 + .6 * Math.abs(Math.sin(s.p));
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener("resize", resize);
+    resize(); draw();
+  })();
+
+  // 8. Reveal on scroll
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("show"); });
+  }
+</script>
+</body>
+</html>
